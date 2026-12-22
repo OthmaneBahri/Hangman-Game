@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Pendu — Édition Les Misérables</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="conteneur">
+    <header>
+      <p class="eyebrow">Victor Hugo · 1862</p>
+      <h1>Le Pendu Littéraire</h1>
+      <p class="subtitle">Devinez un mot tiré dynamiquement de l'œuvre <em>Les Misérables</em>.</p>
+    </header>
+
+    <section class="stats-bar" aria-label="Statistiques de partie">
+      <div class="stat-pill">
+        <span class="stat-label">Essais restants</span>
+        <strong id="essais_restants">6 / 6</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Victoires</span>
+        <strong id="score_victoires">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-label">Défaites</span>
+        <strong id="score_defaites">0</strong>
+      </div>
+    </section>
+
+    <section id="zone_jeu">
+      <div id="affichage_pendu" aria-label="Illustration du pendu">
+        <svg id="svg_pendu" viewBox="0 0 220 220" role="img" aria-label="Potence du pendu">
+          <!-- Gallows (always visible) -->
+          <line class="gallows" x1="24" y1="204" x2="140" y2="204" />
+          <line class="gallows" x1="56" y1="204" x2="56" y2="22" />
+          <line class="gallows" x1="56" y1="22" x2="148" y2="22" />
+          <line class="gallows" x1="56" y1="54" x2="88" y2="22" />
+          <line class="gallows rope" x1="148" y1="22" x2="148" y2="48" />
+
+          <!-- 6 progressive hangman stages -->
+          <circle class="figure-part" data-stage="1" cx="148" cy="68" r="20" />
+          <line class="figure-part" data-stage="2" x1="148" y1="88" x2="148" y2="142" />
+          <line class="figure-part" data-stage="3" x1="148" y1="102" x2="122" y2="126" />
+          <line class="figure-part" data-stage="4" x1="148" y1="102" x2="174" y2="126" />
+          <line class="figure-part" data-stage="5" x1="148" y1="142" x2="126" y2="178" />
+          <line class="figure-part" data-stage="6" x1="148" y1="142" x2="170" y2="178" />
+        </svg>
+      </div>
+
+      <div id="mot_a_deviner" aria-live="polite">Chargement...</div>
+
+      <div id="messages" aria-live="assertive"></div>
+
+      <button id="btn_rejouer" type="button" hidden>Nouvelle partie (Entrée)</button>
+
+      <div id="clavier" role="group" aria-label="Clavier virtuel"></div>
+      <p class="hint">Astuce : vous pouvez aussi jouer directement avec votre clavier physique (A–Z).</p>
+    </section>
+
+    <footer>
+      <p>Développé en HTML5 / CSS3 / Vanilla JS par <a href="https://github.com/OthmaneBahri" target="_blank" rel="noopener noreferrer">Othmane Bahri</a></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

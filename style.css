@@ -1,0 +1,250 @@
+:root {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-elevated: #1f2937;
+  --border: #263244;
+  --text: #f3f4f6;
+  --muted: #94a3b8;
+  --accent: #10b981;
+  --accent-dark: #059669;
+  --danger: #ef4444;
+  --amber: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #132238 0%, var(--bg) 60%);
+  color: var(--text);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+#conteneur {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: 100%;
+  max-width: 720px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.stat-pill {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.stat-pill strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+#affichage_pendu {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 12px;
+}
+
+#svg_pendu {
+  width: 190px;
+  height: 190px;
+}
+
+.gallows {
+  stroke: #475569;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.gallows.rope {
+  stroke: var(--amber);
+  stroke-width: 3.5;
+}
+
+.figure-part {
+  stroke: #f8fafc;
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.figure-part.visible {
+  opacity: 1;
+}
+
+#mot_a_deviner {
+  font-family: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+  font-size: clamp(1.5rem, 4.5vw, 2.3rem);
+  letter-spacing: 0.22em;
+  margin: 14px 0 16px;
+  font-weight: 700;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+#messages {
+  font-size: 1rem;
+  min-height: 26px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.win {
+  color: var(--accent);
+}
+
+.loose {
+  color: #f87171;
+}
+
+#btn_rejouer {
+  margin: 0 auto 18px;
+  padding: 10px 22px;
+  background: var(--accent);
+  color: #052e16;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+#btn_rejouer:hover {
+  background: #34d399;
+  transform: translateY(-1px);
+}
+
+#clavier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px auto 12px;
+  max-width: 580px;
+}
+
+.btn-lettre {
+  width: 44px;
+  height: 44px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+}
+
+.btn-lettre:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+.btn-lettre:disabled {
+  cursor: default;
+}
+
+.btn-lettre.good {
+  background: var(--accent-dark);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn-lettre.bad {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: var(--danger);
+  color: #fca5a5;
+  opacity: 0.7;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  #conteneur {
+    padding: 20px 14px;
+  }
+
+  .btn-lettre {
+    width: 38px;
+    height: 40px;
+    font-size: 0.92rem;
+  }
+}
